@@ -15,6 +15,8 @@ docker compose up --build
 - Alerts: http://localhost:9090/alerts
 - The whole flow in one go: `./scripts/demo.sh` (needs `curl` and `jq`)
 
+    - The scripts need Bash, `curl` and `jq`. On Windows, run them in WSL with Docker Desktop's WSL integration turned on.
+
 For the API and database only, run `docker compose up --build app`.
 
 To run the application from your IDE or Maven, start only the database:
