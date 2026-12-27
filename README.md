@@ -13,9 +13,9 @@ docker compose up --build
 - API explorer: http://localhost:8080/swagger-ui.html
 - Dashboards: http://localhost:3000 (no login)
 - Alerts: http://localhost:9090/alerts
-- The whole flow in one go: `./scripts/demo.sh` (needs `curl` and `jq`)
+- The whole flow in one go: `python3 scripts/scenario.py demo`
 
-    - The scripts need Bash, `curl` and `jq`. On Windows, run them in WSL with Docker Desktop's WSL integration turned on.
+The script runs on Windows, macOS and Linux. It needs Python 3.9 or newer and no extra packages. On Windows, type `py` instead of `python3`.
 
 For the API and database only, run `docker compose up --build app`.
 
@@ -121,7 +121,7 @@ flowchart LR
 ![Technical dashboard](docs/images/dashboard-technical.png)
 </details>
 
-`scripts/scenario.sh` creates traffic and real problems, waits until the alert fires, and repairs what it broke:
+`scripts/scenario.py` creates traffic and real problems, waits until the alert fires, and repairs what it broke:
 
 | Scenario | What happens | Alerts |
 |---|---|---|
@@ -134,7 +134,7 @@ flowchart LR
 | `database-down` | The database stops | `HighErrorRate` |
 | `service-down` | The service stops | `ServiceNotReporting` |
 
-For example, `./scripts/scenario.sh hot-event`. To find the cause, open the technical dashboard, pick a slow request and look at its trace: most of the time is in the query that ends with `for no key update`, which waits for the event lock.
+For example, `python3 scripts/scenario.py hot-event`. To find the cause, open the technical dashboard, pick a slow request and look at its trace: most of the time is in the query that ends with `for no key update`, which waits for the event lock.
 
 Alert rules: [observability/prometheus/alerts.yml](observability/prometheus/alerts.yml).
 

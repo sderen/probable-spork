@@ -34,7 +34,7 @@ services:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       OTEL_METRICS_ENABLED: "true"
       OTEL_TRACES_SAMPLER: always_on          # keep every trace; the default is 1 in 10
-      APP_RATELIMIT_APIPERMINUTE: "1200"      # lets scripts/scenario.sh make enough traffic
+      APP_RATELIMIT_APIPERMINUTE: "1200"      # lets scripts/scenario.py make enough traffic
     mem_limit: 768m
     ports:
       - "8080:8080"

@@ -1,6 +1,7 @@
 # Build output
 target/
 *.class
+__pycache__/
 
 # Logs, crash reports and heap dumps
 *.log
@@ -19,13 +20,12 @@ application-local.yml
 *.p12
 *.jks
 
-# IDE
+# IntelliJ IDEA
 .idea/
 *.iml
 *.iws
 *.ipr
 out/
-.vscode/
 
 # macOS
 .DS_Store

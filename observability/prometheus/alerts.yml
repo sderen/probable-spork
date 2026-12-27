@@ -1,4 +1,4 @@
-# Each alert says what is wrong for users and where to look. `scripts/scenario.sh` triggers every one of them.
+# Each alert says what is wrong for users and where to look. `scripts/scenario.py` triggers every one of them.
 # The waiting times are short so that a demo is quick. In production, use minutes instead of seconds.
 groups:
   - name: business
