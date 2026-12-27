@@ -25,8 +25,6 @@ import tools.jackson.databind.json.JsonMapper;
 @Service
 public class IdempotencyService {
 
-    private static final int MAX_KEY_LENGTH = 100;
-
     private final IdempotencyKeyRepository keys;
     private final IdempotencyProperties properties;
     private final TransactionTemplate transaction;
@@ -53,10 +51,6 @@ public class IdempotencyService {
     /** @param fingerprint everything that makes two requests the same request */
     public <T> Outcome<T> runOnce(UUID userId, String endpoint, String key, String fingerprint,
                                   Class<T> responseType, Supplier<T> action) {
-        if (key.isBlank() || key.length() > MAX_KEY_LENGTH) {
-            throw new BusinessException(ErrorCode.INVALID_IDEMPOTENCY_KEY,
-                    "Idempotency-Key must have 1 to " + MAX_KEY_LENGTH + " characters.");
-        }
         Attempt<T> attempt = new Attempt<>(userId, endpoint, key, Hashing.sha256(fingerprint), responseType, action);
         try {
             return transaction.execute(status -> replayOrRun(attempt));

@@ -2,9 +2,10 @@ spring:
   application:
     name: secure-ticketing
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticketing?options=-c%20lock_timeout=5s}
-    username: ${DB_USERNAME:ticketing}
-    password: ${DB_PASSWORD:ticketing}
+    # No defaults on purpose: the environment provides them, for example docker-compose.yml.
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     hikari:
       connection-timeout: 5000   # milliseconds; fail fast without a free connection (the default is 30000)
   jpa:

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.MessageSourceResolvable;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
@@ -17,10 +18,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.transaction.CannotCreateTransactionException;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.method.ParameterValidationResult;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /** The one place that turns failures into RFC 9457 problem responses, including security failures. */
@@ -45,19 +49,19 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail onBusinessFailure(BusinessException e) {
         failures.get(e.code()).increment();
         log.atInfo().addKeyValue("code", e.code()).log("Refused: {}", e.getMessage());
-        return problem(e.code().status(), e.code().name(), e.getMessage());
+        return problem(e.code(), e.getMessage());
     }
 
     @ExceptionHandler
     ResponseEntity<ProblemDetail> onNotAuthenticated(AuthenticationException e) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .header(HttpHeaders.WWW_AUTHENTICATE, "Bearer")
-                .body(problem(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "A valid access token is required."));
+                .body(problem(ErrorCode.UNAUTHENTICATED));
     }
 
     @ExceptionHandler
     ProblemDetail onAccessDenied(AccessDeniedException e) {
-        return problem(HttpStatus.FORBIDDEN, "ACCESS_DENIED", "Your role does not allow this action.");
+        return problem(ErrorCode.ACCESS_DENIED);
     }
 
     /** The wait for a row lock or a database connection timed out. Nothing was changed, so trying again is safe. */
@@ -66,13 +70,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.warn("Gave up waiting for the database: {}", NestedExceptionUtils.getMostSpecificCause(e).getMessage());
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .header(HttpHeaders.RETRY_AFTER, "1")
-                .body(problem(HttpStatus.SERVICE_UNAVAILABLE, "BUSY", "The service is very busy. Please try again."));
+                .body(problem(ErrorCode.BUSY));
     }
 
     @ExceptionHandler
     ProblemDetail onUnexpected(Exception e) {
         log.error("Unexpected failure", e);
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "Something went wrong on our side.");
+        return problem(ErrorCode.INTERNAL_ERROR);
     }
 
     @Override
@@ -81,14 +85,50 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         Map<String, String> errors = new TreeMap<>();
         e.getBindingResult().getFieldErrors()
                 .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
-        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Some fields are not valid.");
+        return validationFailed(errors);
+    }
+
+    /** Spring reports it this way when a header or query parameter has rules of its own. */
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(
+            HandlerMethodValidationException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        Map<String, String> errors = new TreeMap<>();
+        for (ParameterValidationResult result : e.getParameterValidationResults()) {
+            String parameter = result.getMethodParameter().getParameterName();
+            for (MessageSourceResolvable error : result.getResolvableErrors()) {
+                String name = error instanceof FieldError field ? field.getField() : parameter;
+                errors.putIfAbsent(name, error.getDefaultMessage());
+            }
+        }
+        return validationFailed(errors);
+    }
+
+    /** Everything else that Spring MVC refuses, such as broken JSON, a missing header or an unknown path. */
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception e, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ResponseEntity<Object> response = super.handleExceptionInternal(e, body, headers, status, request);
+        if (response != null && response.getBody() instanceof ProblemDetail problem) {
+            HttpStatus known = HttpStatus.resolve(status.value());
+            problem.setProperty("code", known == null || known == HttpStatus.BAD_REQUEST
+                    ? ErrorCode.INVALID_REQUEST.name() : known.name());
+        }
+        return response;
+    }
+
+    private static ResponseEntity<Object> validationFailed(Map<String, String> errors) {
+        ProblemDetail problem = problem(ErrorCode.VALIDATION_FAILED);
         problem.setProperty("errors", errors);
         return ResponseEntity.badRequest().body(problem);
     }
 
-    private static ProblemDetail problem(HttpStatus status, String code, String detail) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
-        problem.setProperty("code", code);
+    private static ProblemDetail problem(ErrorCode code) {
+        return problem(code, code.meaning());
+    }
+
+    private static ProblemDetail problem(ErrorCode code, String detail) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(code.status(), detail);
+        problem.setProperty("code", code.name());
         return problem;
     }
 }

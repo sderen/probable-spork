@@ -11,7 +11,7 @@ services:
     environment:
       POSTGRES_DB: ticketing
       POSTGRES_USER: ticketing
-      POSTGRES_PASSWORD: ticketing
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ticketing}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
@@ -29,6 +29,8 @@ services:
         condition: service_healthy
     environment:
       DB_URL: jdbc:postgresql://db:5432/ticketing?options=-c%20lock_timeout=5s
+      DB_USERNAME: ticketing
+      DB_PASSWORD: ${DB_PASSWORD:-ticketing}
       JWT_SECRET: ${JWT_SECRET:-local-demo-key-do-not-use-in-production}
       SEED_ENABLED: "true"
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318

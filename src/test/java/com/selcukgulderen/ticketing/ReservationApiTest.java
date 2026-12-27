@@ -67,18 +67,18 @@ class ReservationApiTest extends IntegrationTest {
 
     @Test
     void tooManySeatsAreRefused() throws Exception {
-        reserve(customer, event, 11, "k").andExpect(status().isConflict())
+        reserve(customer, event, 11, "first-key").andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("NOT_ENOUGH_SEATS"));
-        reserve(customer, event, 0, "k").andExpect(status().isBadRequest());
+        reserve(customer, event, 0, "first-key").andExpect(status().isBadRequest());
         expectAvailable(10);
     }
 
     @Test
     void sameKeyReplaysTheFirstAnswer() throws Exception {
-        String first = reserve(customer, event, 2, "k").andExpect(status().isCreated())
+        String first = reserve(customer, event, 2, "first-key").andExpect(status().isCreated())
                 .andExpect(header().string("Idempotency-Replayed", "false"))
                 .andReturn().getResponse().getContentAsString();
-        String second = reserve(customer, event, 2, "k").andExpect(status().isCreated())
+        String second = reserve(customer, event, 2, "first-key").andExpect(status().isCreated())
                 .andExpect(header().string("Idempotency-Replayed", "true"))
                 .andReturn().getResponse().getContentAsString();
         assertThat(second).isEqualTo(first);
@@ -87,17 +87,17 @@ class ReservationApiTest extends IntegrationTest {
 
     @Test
     void sameKeyForADifferentRequestIsRefused() throws Exception {
-        reserve(customer, event, 2, "k").andExpect(status().isCreated());
-        reserve(customer, event, 3, "k").andExpect(status().isUnprocessableContent())
+        reserve(customer, event, 2, "first-key").andExpect(status().isCreated());
+        reserve(customer, event, 3, "first-key").andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code").value("IDEMPOTENCY_KEY_REUSED"));
         UUID otherEvent = publishedEvent(account(Role.ORGANIZER), 10);
-        reserve(customer, otherEvent, 2, "k").andExpect(status().isUnprocessableContent());
+        reserve(customer, otherEvent, 2, "first-key").andExpect(status().isUnprocessableContent());
     }
 
     @Test
     void keysOfDifferentCustomersDoNotCollide() throws Exception {
-        reserve(customer, event, 2, "k").andExpect(status().isCreated());
-        reserve(account(Role.CUSTOMER), event, 2, "k").andExpect(status().isCreated())
+        reserve(customer, event, 2, "first-key").andExpect(status().isCreated());
+        reserve(account(Role.CUSTOMER), event, 2, "first-key").andExpect(status().isCreated())
                 .andExpect(header().string("Idempotency-Replayed", "false"));
         expectAvailable(6);
     }
@@ -105,16 +105,16 @@ class ReservationApiTest extends IntegrationTest {
     @Test
     void failedRequestDoesNotUseUpTheKey() throws Exception {
         UUID blocker = reservation(customer, event, 10);
-        reserve(customer, event, 1, "k").andExpect(status().isConflict());
+        reserve(customer, event, 1, "first-key").andExpect(status().isConflict());
         change(blocker, "cancel");
-        reserve(customer, event, 1, "k").andExpect(status().isCreated());
+        reserve(customer, event, 1, "first-key").andExpect(status().isCreated());
     }
 
     @Test
     void keyCanBeUsedAgainAfterADay() throws Exception {
-        String first = reserve(customer, event, 1, "k").andReturn().getResponse().getContentAsString();
+        String first = reserve(customer, event, 1, "first-key").andReturn().getResponse().getContentAsString();
         clock.advance(Duration.ofHours(24).plusSeconds(1));
-        String second = reserve(customer, event, 1, "k").andExpect(status().isCreated())
+        String second = reserve(customer, event, 1, "first-key").andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         assertThat(JsonPath.<String>read(second, "$.id")).isNotEqualTo(JsonPath.read(first, "$.id"));
     }
@@ -124,7 +124,7 @@ class ReservationApiTest extends IntegrationTest {
         mvc.perform(as(customer, json(post("/api/events/{id}/reservations", event), "{\"seats\":1}")))
                 .andExpect(status().isBadRequest());
         reserve(customer, event, 1, " ").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("INVALID_IDEMPOTENCY_KEY"));
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
     }
 
     @Test

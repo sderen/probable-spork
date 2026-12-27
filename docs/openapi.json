@@ -43,6 +43,141 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EVENT_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_FOUND": {
+                    "summary": "There is no event with this id, or it is someone else's draft.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no event with this id, or it is someone else's draft.",
+                      "code": "EVENT_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -82,6 +217,231 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED, NOT_EVENT_OWNER",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  },
+                  "NOT_EVENT_OWNER": {
+                    "summary": "The event belongs to another organizer.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "The event belongs to another organizer.",
+                      "code": "NOT_EVENT_OWNER"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EVENT_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_FOUND": {
+                    "summary": "There is no event with this id, or it is someone else's draft.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no event with this id, or it is someone else's draft.",
+                      "code": "EVENT_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EVENT_CHANGED, EVENT_ALREADY_STARTED, CAPACITY_BELOW_RESERVED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_CHANGED": {
+                    "summary": "Someone changed the event after you loaded it.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "Someone changed the event after you loaded it.",
+                      "code": "EVENT_CHANGED"
+                    }
+                  },
+                  "EVENT_ALREADY_STARTED": {
+                    "summary": "The event has already started.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The event has already started.",
+                      "code": "EVENT_ALREADY_STARTED"
+                    }
+                  },
+                  "CAPACITY_BELOW_RESERVED": {
+                    "summary": "Capacity cannot go below the seats already reserved.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "Capacity cannot go below the seats already reserved.",
+                      "code": "CAPACITY_BELOW_RESERVED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_EVENT_PERIOD",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INVALID_EVENT_PERIOD": {
+                    "summary": "An event must start in the future and end after it starts.",
+                    "value": {
+                      "title": "Unprocessable Content",
+                      "status": 422,
+                      "detail": "An event must start in the future and end after it starts.",
+                      "code": "INVALID_EVENT_PERIOD"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -104,6 +464,192 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED, NOT_EVENT_OWNER",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  },
+                  "NOT_EVENT_OWNER": {
+                    "summary": "The event belongs to another organizer.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "The event belongs to another organizer.",
+                      "code": "NOT_EVENT_OWNER"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EVENT_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_FOUND": {
+                    "summary": "There is no event with this id, or it is someone else's draft.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no event with this id, or it is someone else's draft.",
+                      "code": "EVENT_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EVENT_HAS_RESERVATIONS",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_HAS_RESERVATIONS": {
+                    "summary": "An event that has had reservations cannot be deleted.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "An event that has had reservations cannot be deleted.",
+                      "code": "EVENT_HAS_RESERVATIONS"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -145,6 +691,162 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "USER_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "USER_NOT_FOUND": {
+                    "summary": "There is no user with this id.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no user with this id.",
+                      "code": "USER_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -176,6 +878,192 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RESERVATION_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RESERVATION_NOT_FOUND": {
+                    "summary": "There is no reservation with this id, or it is someone else's.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no reservation with this id, or it is someone else's.",
+                      "code": "RESERVATION_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "RESERVATION_EXPIRED, RESERVATION_CANCELLED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RESERVATION_EXPIRED": {
+                    "summary": "The reservation was not confirmed in time.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The reservation was not confirmed in time.",
+                      "code": "RESERVATION_EXPIRED"
+                    }
+                  },
+                  "RESERVATION_CANCELLED": {
+                    "summary": "The reservation was cancelled or has expired.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The reservation was cancelled or has expired.",
+                      "code": "RESERVATION_CANCELLED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -204,6 +1092,183 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ReservationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RESERVATION_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RESERVATION_NOT_FOUND": {
+                    "summary": "There is no reservation with this id, or it is someone else's.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no reservation with this id, or it is someone else's.",
+                      "code": "RESERVATION_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EVENT_ALREADY_STARTED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_ALREADY_STARTED": {
+                    "summary": "The event has already started.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The event has already started.",
+                      "code": "EVENT_ALREADY_STARTED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
                 }
               }
             }
@@ -259,6 +1324,150 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED, NOT_EVENT_OWNER",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  },
+                  "NOT_EVENT_OWNER": {
+                    "summary": "The event belongs to another organizer.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "The event belongs to another organizer.",
+                      "code": "NOT_EVENT_OWNER"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -284,6 +1493,162 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/EventResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_EVENT_PERIOD",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INVALID_EVENT_PERIOD": {
+                    "summary": "An event must start in the future and end after it starts.",
+                    "value": {
+                      "title": "Unprocessable Content",
+                      "status": 422,
+                      "detail": "An event must start in the future and end after it starts.",
+                      "code": "INVALID_EVENT_PERIOD"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
                 }
               }
             }
@@ -318,6 +1683,192 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED, NOT_EVENT_OWNER",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  },
+                  "NOT_EVENT_OWNER": {
+                    "summary": "The event belongs to another organizer.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "The event belongs to another organizer.",
+                      "code": "NOT_EVENT_OWNER"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EVENT_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_FOUND": {
+                    "summary": "There is no event with this id, or it is someone else's draft.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no event with this id, or it is someone else's draft.",
+                      "code": "EVENT_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EVENT_ALREADY_STARTED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_ALREADY_STARTED": {
+                    "summary": "The event has already started.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The event has already started.",
+                      "code": "EVENT_ALREADY_STARTED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -343,7 +1894,10 @@
             "in": "header",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 8,
+              "pattern": "^[A-Za-z0-9._:-]*$"
             }
           }
         ],
@@ -358,12 +1912,228 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ReservationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EVENT_NOT_FOUND",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_FOUND": {
+                    "summary": "There is no event with this id, or it is someone else's draft.",
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no event with this id, or it is someone else's draft.",
+                      "code": "EVENT_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EVENT_NOT_PUBLISHED, EVENT_ALREADY_STARTED, NOT_ENOUGH_SEATS",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EVENT_NOT_PUBLISHED": {
+                    "summary": "The event is not open for reservations.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The event is not open for reservations.",
+                      "code": "EVENT_NOT_PUBLISHED"
+                    }
+                  },
+                  "EVENT_ALREADY_STARTED": {
+                    "summary": "The event has already started.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "The event has already started.",
+                      "code": "EVENT_ALREADY_STARTED"
+                    }
+                  },
+                  "NOT_ENOUGH_SEATS": {
+                    "summary": "Fewer seats are left than requested.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "Fewer seats are left than requested.",
+                      "code": "NOT_ENOUGH_SEATS"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "IDEMPOTENCY_KEY_REUSED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "IDEMPOTENCY_KEY_REUSED": {
+                    "summary": "The key was already used for a different request.",
+                    "value": {
+                      "title": "Unprocessable Content",
+                      "status": 422,
+                      "detail": "The key was already used for a different request.",
+                      "code": "IDEMPOTENCY_KEY_REUSED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
                 }
               }
             }
@@ -394,6 +2164,120 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "EMAIL_ALREADY_USED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "EMAIL_ALREADY_USED": {
+                    "summary": "An account with this email already exists.",
+                    "value": {
+                      "title": "Conflict",
+                      "status": 409,
+                      "detail": "An account with this email already exists.",
+                      "code": "EMAIL_ALREADY_USED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
                 }
               }
             }
@@ -428,6 +2312,120 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_REFRESH_TOKEN",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INVALID_REFRESH_TOKEN": {
+                    "summary": "The refresh token is unknown, expired or already used.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "The refresh token is unknown, expired or already used.",
+                      "code": "INVALID_REFRESH_TOKEN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "security": []
@@ -456,6 +2454,120 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_CREDENTIALS",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INVALID_CREDENTIALS": {
+                    "summary": "Email or password is wrong.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "Email or password is wrong.",
+                      "code": "INVALID_CREDENTIALS"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
                 }
               }
             }
@@ -503,6 +2615,141 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "UNAUTHENTICATED": {
+                    "summary": "A valid access token is required.",
+                    "value": {
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "A valid access token is required.",
+                      "code": "UNAUTHENTICATED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "ACCESS_DENIED": {
+                    "summary": "Your role does not allow this action.",
+                    "value": {
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "Your role does not allow this action.",
+                      "code": "ACCESS_DENIED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -537,7 +2784,10 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 2,
+              "pattern": "^[^\\x00-\\x1F\\x7F]*$"
             }
           },
           {
@@ -572,6 +2822,99 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED, INVALID_REQUEST",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "Some fields are not valid. The errors property names them.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Some fields are not valid. The errors property names them.",
+                      "code": "VALIDATION_FAILED"
+                    }
+                  },
+                  "INVALID_REQUEST": {
+                    "summary": "The request cannot be read, or a required part is missing.",
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request cannot be read, or a required part is missing.",
+                      "code": "INVALID_REQUEST"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "RATE_LIMITED": {
+                    "summary": "Too many requests. Retry-After says how many seconds to wait.",
+                    "value": {
+                      "title": "Too Many Requests",
+                      "status": 429,
+                      "detail": "Too many requests. Retry-After says how many seconds to wait.",
+                      "code": "RATE_LIMITED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "Something went wrong on our side.",
+                    "value": {
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "Something went wrong on our side.",
+                      "code": "INTERNAL_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BUSY",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "BUSY": {
+                    "summary": "The service is very busy. Nothing was changed, so trying again is safe.",
+                    "value": {
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "The service is very busy. Nothing was changed, so trying again is safe.",
+                      "code": "BUSY"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "security": []
@@ -586,12 +2929,14 @@
           "title": {
             "type": "string",
             "maxLength": 200,
-            "minLength": 0
+            "minLength": 2,
+            "pattern": "^[^\\x00-\\x1F\\x7F]*$"
           },
           "venue": {
             "type": "string",
             "maxLength": 200,
-            "minLength": 0
+            "minLength": 2,
+            "pattern": "^[^\\x00-\\x1F\\x7F]*$"
           },
           "startsAt": {
             "type": "string",
@@ -750,12 +3095,14 @@
           "title": {
             "type": "string",
             "maxLength": 200,
-            "minLength": 0
+            "minLength": 2,
+            "pattern": "^[^\\x00-\\x1F\\x7F]*$"
           },
           "venue": {
             "type": "string",
             "maxLength": 200,
-            "minLength": 0
+            "minLength": 2,
+            "pattern": "^[^\\x00-\\x1F\\x7F]*$"
           },
           "startsAt": {
             "type": "string",
@@ -797,14 +3144,15 @@
         "properties": {
           "email": {
             "type": "string",
-            "format": "email",
             "maxLength": 254,
-            "minLength": 0
+            "minLength": 6,
+            "pattern": "^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+$"
           },
           "password": {
             "type": "string",
             "maxLength": 72,
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "^[^\\x00-\\x1F\\x7F]*$"
           }
         },
         "required": [
@@ -817,7 +3165,9 @@
         "properties": {
           "refreshToken": {
             "type": "string",
-            "minLength": 1
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]*$"
           }
         },
         "required": [
@@ -847,10 +3197,13 @@
         "properties": {
           "email": {
             "type": "string",
-            "minLength": 1
+            "maxLength": 254,
+            "minLength": 6,
+            "pattern": "^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+$"
           },
           "password": {
             "type": "string",
+            "maxLength": 72,
             "minLength": 1
           }
         },
@@ -904,6 +3257,70 @@
             "format": "int64"
           }
         }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "Error response in the format of RFC 9457",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Explanation for people. May change."
+          },
+          "instance": {
+            "type": "string",
+            "description": "Path of the request"
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable name of the failure. Use this in client code.",
+            "enum": [
+              "VALIDATION_FAILED",
+              "INVALID_REQUEST",
+              "UNAUTHENTICATED",
+              "ACCESS_DENIED",
+              "INVALID_CREDENTIALS",
+              "INVALID_REFRESH_TOKEN",
+              "EMAIL_ALREADY_USED",
+              "USER_NOT_FOUND",
+              "EVENT_NOT_FOUND",
+              "NOT_EVENT_OWNER",
+              "INVALID_EVENT_PERIOD",
+              "EVENT_ALREADY_STARTED",
+              "EVENT_NOT_PUBLISHED",
+              "EVENT_HAS_RESERVATIONS",
+              "EVENT_CHANGED",
+              "CAPACITY_BELOW_RESERVED",
+              "NOT_ENOUGH_SEATS",
+              "RESERVATION_NOT_FOUND",
+              "RESERVATION_EXPIRED",
+              "RESERVATION_CANCELLED",
+              "IDEMPOTENCY_KEY_REUSED",
+              "RATE_LIMITED",
+              "BUSY",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Only with VALIDATION_FAILED: field name and what is wrong with it"
+          }
+        },
+        "required": [
+          "code",
+          "detail",
+          "status",
+          "title"
+        ]
       }
     },
     "securitySchemes": {

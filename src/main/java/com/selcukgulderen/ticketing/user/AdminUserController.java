@@ -1,5 +1,7 @@
 package com.selcukgulderen.ticketing.user;
 
+import com.selcukgulderen.ticketing.shared.error.ErrorCode;
+import com.selcukgulderen.ticketing.shared.error.FailsWith;
 import com.selcukgulderen.ticketing.shared.security.CurrentUser;
 import com.selcukgulderen.ticketing.shared.security.Role;
 import jakarta.validation.Valid;
@@ -30,6 +32,7 @@ class AdminUserController {
     }
 
     @PutMapping("/{id}/roles")
+    @FailsWith(ErrorCode.USER_NOT_FOUND)
     UserResponse changeRoles(@PathVariable UUID id, @Valid @RequestBody ChangeRolesRequest request,
                              @AuthenticationPrincipal Jwt jwt) {
         return users.changeRoles(id, request.roles(), CurrentUser.from(jwt));

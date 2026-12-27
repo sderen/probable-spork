@@ -1,18 +1,20 @@
 package com.selcukgulderen.ticketing.event;
 
+import com.selcukgulderen.ticketing.shared.error.ErrorCode;
+import com.selcukgulderen.ticketing.shared.error.FailsWith;
 import com.selcukgulderen.ticketing.shared.security.CurrentUser;
+import com.selcukgulderen.ticketing.shared.validation.TextRules;
 import com.selcukgulderen.ticketing.shared.web.PageQuery;
 import com.selcukgulderen.ticketing.shared.web.PageResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
-
 import java.time.Instant;
 import java.util.UUID;
-
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -43,8 +45,10 @@ class EventController {
     }
 
     record CreateEventRequest(
-            @NotBlank @Size(max = 200) String title,
-            @NotBlank @Size(max = 200) String venue,
+            @NotBlank @Size(min = 2, max = 200)
+            @Pattern(regexp = TextRules.ONE_LINE, message = TextRules.ONE_LINE_MESSAGE) String title,
+            @NotBlank @Size(min = 2, max = 200)
+            @Pattern(regexp = TextRules.ONE_LINE, message = TextRules.ONE_LINE_MESSAGE) String venue,
             @NotNull Instant startsAt,
             @NotNull Instant endsAt,
             @NotNull @Positive Integer capacity) {
@@ -55,8 +59,10 @@ class EventController {
     }
 
     record UpdateEventRequest(
-            @NotBlank @Size(max = 200) String title,
-            @NotBlank @Size(max = 200) String venue,
+            @NotBlank @Size(min = 2, max = 200)
+            @Pattern(regexp = TextRules.ONE_LINE, message = TextRules.ONE_LINE_MESSAGE) String title,
+            @NotBlank @Size(min = 2, max = 200)
+            @Pattern(regexp = TextRules.ONE_LINE, message = TextRules.ONE_LINE_MESSAGE) String venue,
             @NotNull Instant startsAt,
             @NotNull Instant endsAt,
             @NotNull @Positive Integer capacity,
@@ -70,12 +76,15 @@ class EventController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(CAN_MANAGE_EVENTS)
+    @FailsWith(ErrorCode.INVALID_EVENT_PERIOD)
     EventResponse create(@Valid @RequestBody CreateEventRequest request, @AuthenticationPrincipal Jwt jwt) {
         return events.create(request.details(), CurrentUser.from(jwt));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize(CAN_MANAGE_EVENTS)
+    @FailsWith({ErrorCode.EVENT_NOT_FOUND, ErrorCode.NOT_EVENT_OWNER, ErrorCode.INVALID_EVENT_PERIOD,
+            ErrorCode.EVENT_CHANGED, ErrorCode.EVENT_ALREADY_STARTED, ErrorCode.CAPACITY_BELOW_RESERVED})
     EventResponse update(@PathVariable UUID id, @Valid @RequestBody UpdateEventRequest request,
                          @AuthenticationPrincipal Jwt jwt) {
         return events.update(id, request.details(), request.version(), CurrentUser.from(jwt));
@@ -83,6 +92,7 @@ class EventController {
 
     @PostMapping("/{id}/publish")
     @PreAuthorize(CAN_MANAGE_EVENTS)
+    @FailsWith({ErrorCode.EVENT_NOT_FOUND, ErrorCode.NOT_EVENT_OWNER, ErrorCode.EVENT_ALREADY_STARTED})
     EventResponse publish(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
         return events.publish(id, CurrentUser.from(jwt));
     }
@@ -90,17 +100,20 @@ class EventController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize(CAN_MANAGE_EVENTS)
+    @FailsWith({ErrorCode.EVENT_NOT_FOUND, ErrorCode.NOT_EVENT_OWNER, ErrorCode.EVENT_HAS_RESERVATIONS})
     void delete(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
         events.delete(id, CurrentUser.from(jwt));
     }
 
     @GetMapping("/{id}")
+    @FailsWith(ErrorCode.EVENT_NOT_FOUND)
     EventResponse get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
         return events.get(id, CurrentUser.from(jwt));
     }
 
     @GetMapping
     @PreAuthorize(CAN_MANAGE_EVENTS)
+    @FailsWith(ErrorCode.NOT_EVENT_OWNER)
     PageResponse<EventResponse> list(@RequestParam(required = false) UUID ownerId,
                                      @Valid @ParameterObject @ModelAttribute PageQuery page,
                                      @AuthenticationPrincipal Jwt jwt) {
@@ -108,11 +121,12 @@ class EventController {
     }
 
     @GetMapping("/public")
-    @SecurityRequirements
-        // no token needed
+    @SecurityRequirements   // no token needed
     PageResponse<EventResponse> searchPublished(@RequestParam(required = false) Instant from,
                                                 @RequestParam(required = false) Instant to,
-                                                @RequestParam(required = false) String q,
+                                                @RequestParam(required = false) @Size(min = 2, max = 100)
+                                                @Pattern(regexp = TextRules.ONE_LINE,
+                                                        message = TextRules.ONE_LINE_MESSAGE) String q,
                                                 @Valid @ParameterObject @ModelAttribute PageQuery page) {
         return events.searchPublished(from, to, q, page.sortedBy("startsAt"));
     }

@@ -204,7 +204,7 @@ def demo(session, _repairs):
 
     say("Customer tries to create an event")
     status, answer, _ = call("POST", "/api/events", session.customer, {
-        "title": "x", "venue": "x", "capacity": 1,
+        "title": "My Event", "venue": "Istanbul", "capacity": 1,
         "startsAt": "2030-06-01T18:00:00Z", "endsAt": "2030-06-01T21:00:00Z"})
     say(f"  {status} {answer['code']}")
 

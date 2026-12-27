@@ -23,10 +23,15 @@ To run the application from your IDE or Maven, start only the database:
 
 ```bash
 docker compose up -d db
-JWT_SECRET=local-demo-key-do-not-use-in-production SEED_ENABLED=true mvn spring-boot:run
 ```
 
-There is no default `JWT_SECRET`. The application refuses to start without one of at least 32 characters.
+Then set these environment variables, in IntelliJ under *Run configuration > Environment variables*, and start `TicketingApplication` or `mvn spring-boot:run`:
+
+```
+DB_URL=jdbc:postgresql://localhost:5432/ticketing?options=-c%20lock_timeout=5s;DB_USERNAME=ticketing;DB_PASSWORD=ticketing;JWT_SECRET=local-demo-key-do-not-use-in-production;SEED_ENABLED=true
+```
+
+The application contains no default address, password or key, and refuses to start without them. `docker-compose.yml` has demo values, which `DB_PASSWORD` and `JWT_SECRET` in your environment replace.
 
 ### Seed users
 
@@ -74,6 +79,8 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem responses 
 ```json
 {"title": "Conflict", "status": 409, "detail": "Only 2 seats are left.", "code": "NOT_ENOUGH_SEATS"}
 ```
+
+Every endpoint lists its possible codes, with an example of each, in the OpenAPI spec. `INVALID_REQUEST` and `VALIDATION_FAILED` are 400, and the second one names the fields. Text inputs have a minimum and maximum length and a pattern, which the spec also shows. Patterns refuse what cannot be valid, such as control characters, and never "suspicious" characters: SQL uses parameters, and escaping HTML is the job of whoever displays the text.
 
 ## Authentication
 
@@ -156,7 +163,8 @@ TEST_DB_URL=jdbc:postgresql://localhost:5433/test TEST_DB_USERNAME=test TEST_DB_
 |---|---|
 | Unit | `EventTest`, `ReservationTest` |
 | Integration | `AuthApiTest`, `EventApiTest`, `ReservationApiTest`, `RateLimitTest`, `ReservationTelemetryTest` |
-| Security | `AccessControlTest`, `AuthApiTest` |
+| Security | `AccessControlTest`, `AuthApiTest`, `InputValidationTest` |
+| Documentation | `ApiDocumentationTest` fails when `docs/openapi.json` is out of date |
 | Concurrency | `ConcurrencyTest` |
 
 Compiler warnings fail the build.

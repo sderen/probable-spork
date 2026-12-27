@@ -50,9 +50,9 @@ class ReservationTelemetryTest extends IntegrationTest {
         double refused = counter("ticketing.business.failures", "code", "NOT_ENOUGH_SEATS");
         double replays = metrics.get("ticketing.idempotency.replays").counter().count();
 
-        reserve(customer, event, 1, "k");
-        reserve(customer, event, 1, "k");
-        reserve(customer, event, 1, "other");
+        reserve(customer, event, 1, "first-key");
+        reserve(customer, event, 1, "first-key");
+        reserve(customer, event, 1, "other-key");
 
         assertThat(metrics.get("ticketing.idempotency.replays").counter().count()).isEqualTo(replays + 1);
         assertThat(counter("ticketing.business.failures", "code", "NOT_ENOUGH_SEATS")).isEqualTo(refused + 1);

@@ -31,7 +31,7 @@ class AccessControlTest extends IntegrationTest {
 
         mvc.perform(as(caller, json(post("/api/events"), eventJson("Mine", 5, null))))
                 .andExpect(status().is(create));
-        reserve(caller, event, 1, "k").andExpect(status().is(reserve));
+        reserve(caller, event, 1, "first-key").andExpect(status().is(reserve));
         mvc.perform(as(caller, get("/api/events"))).andExpect(status().is(list));
         mvc.perform(as(caller, json(put("/api/admin/users/{id}/roles", someone), "{\"roles\":[\"CUSTOMER\"]}")))
                 .andExpect(status().is(changeRoles));
