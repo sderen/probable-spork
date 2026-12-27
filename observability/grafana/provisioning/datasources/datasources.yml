@@ -1,0 +1,32 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 15s        # how often the application sends metrics
+      manageAlerts: true       # shows the Prometheus alert rules under Alerting
+  - name: Loki
+    uid: loki
+    type: loki
+    url: http://loki:3100
+    jsonData:
+      derivedFields:           # log line -> its trace
+        - name: Trace
+          matcherType: label
+          matcherRegex: trace_id
+          url: $${__value.raw}
+          datasourceUid: tempo
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    url: http://tempo:3200
+    jsonData:
+      tracesToLogsV2:          # span -> the logs written during its request
+        datasourceUid: loki
+        spanStartTimeShift: -5s
+        spanEndTimeShift: 5s
+        customQuery: true
+        query: '{service_name="secure-ticketing"} | trace_id="$${__trace.traceId}"'

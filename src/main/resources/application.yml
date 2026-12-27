@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: secure-ticketing
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticketing?options=-c%20lock_timeout=5s}
+    username: ${DB_USERNAME:ticketing}
+    password: ${DB_PASSWORD:ticketing}
+    hikari:
+      connection-timeout: 5000   # milliseconds; fail fast without a free connection (the default is 30000)
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+  task:
+    scheduling:
+      pool:
+        size: 2   # so a slow expiry run does not delay the inventory metrics
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  # OTEL_EXPORTER_OTLP_ENDPOINT switches on logs and traces. One trace in ten is kept, unless
+  # OTEL_TRACES_SAMPLER says otherwise. Metrics need their own switch,
+  # because Spring would otherwise send them to localhost even without a collector.
+  otlp:
+    metrics:
+      export:
+        enabled: ${OTEL_METRICS_ENABLED:false}
+        step: 15s
+        base-time-unit: seconds
+  opentelemetry:
+    resource-attributes:
+      service.instance.id: ${HOSTNAME:local}
+  observations:
+    enable:
+      spring.security: false   # a dozen spans per request that say nothing about this service
+  metrics:
+    distribution:
+      # A few chosen buckets instead of the default 70 per series.
+      slo:
+        http.server.requests: 10ms, 25ms, 50ms, 100ms, 250ms, 500ms, 1s, 2500ms, 5s, 10s
+        spring.data.repository.invocations: 5ms, 25ms, 100ms, 250ms, 500ms, 1s, 2500ms, 5s, 10s
+
+jdbc:
+  includes: query   # no spans for getting connections or reading rows
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}   # no default on purpose: the app must not start with a known key
+    issuer: secure-ticketing
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
+  reservation:
+    hold-duration: 15m
+    expiry-check-interval: 30s
+    inventory-metrics-interval: 15s
+  idempotency:
+    ttl: 24h
+  cleanup-interval: 1h   # expired refresh tokens and idempotency keys
+  rate-limit:
+    auth-per-minute: 10
+    api-per-minute: 120
+  seed:
+    enabled: ${SEED_ENABLED:false}

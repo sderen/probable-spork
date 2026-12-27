@@ -1,0 +1,5 @@
+# Nothing is scraped: the collector pushes to Prometheus.
+global:
+  evaluation_interval: 15s
+rule_files:
+  - alerts.yml

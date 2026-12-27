@@ -1,0 +1,85 @@
+# Each alert says what is wrong for users and where to look. `scripts/scenario.sh` triggers every one of them.
+# The waiting times are short so that a demo is quick. In production, use minutes instead of seconds.
+groups:
+  - name: business
+    rules:
+      - alert: SeatCounterMismatch
+        expr: max(last_over_time(ticketing_events_mismatched[1m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $value }} event(s) have a seat counter that does not match their reservations"
+          description: >-
+            The service may be overselling or refusing seats that are free. Every change must go through
+            EventRepository.findForUpdate (ADR 2). Look for manual SQL or new code that skips the lock.
+
+      - alert: HoldsNotExpiring
+        expr: max(last_over_time(ticketing_holds_overdue[1m])) > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} unconfirmed reservation(s) keep seats although their time is over"
+          description: >-
+            Customers see too few free seats. The expiry job is stopped or cannot lock an event. Search the
+            logs for "Could not expire reservations".
+
+      - alert: DemandExceedsSeats
+        expr: sum(increase(ticketing_business_failures_total{code="NOT_ENOUGH_SEATS"}[5m])) > 20
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $value | humanize }} reservations were refused for lack of seats in 5 minutes"
+          description: Nothing is broken. An event is sold out and popular, so an organizer may want to add seats.
+
+      - alert: SuspiciousLogins
+        expr: sum(increase(ticketing_business_failures_total{code=~"INVALID_CREDENTIALS|RATE_LIMITED"}[2m])) > 20
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value | humanize }} failed logins or rate-limited requests in 2 minutes"
+          description: >-
+            Someone may be guessing passwords. The audit_logs table has the IP addresses (action LOGIN_FAILED).
+
+  - name: technical
+    rules:
+      - alert: ServiceNotReporting
+        expr: absent_over_time(process_uptime_seconds{job="secure-ticketing"}[1m])
+        labels:
+          severity: critical
+        annotations:
+          summary: The service has sent no metrics for a minute
+          description: The service is down, or the way through the collector to Prometheus is broken.
+
+      - alert: HighErrorRate
+        expr: >-
+          sum(rate(http_server_requests_seconds_count{outcome="SERVER_ERROR"}[1m]))
+          / sum(rate(http_server_requests_seconds_count[1m])) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of requests fail on our side"
+          description: Open the technical dashboard, take a line from the error log and follow it to its trace.
+
+      - alert: SlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[1m]))) > 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "The slowest 5% of requests take {{ $value | humanizeDuration }} or more"
+          description: >-
+            Compare with "Wait for the event lock" on the technical dashboard. If both rise, many customers
+            want the same event, or a transaction keeps its lock too long.
+
+      - alert: ConnectionPoolExhausted
+        expr: max(last_over_time(hikaricp_connections_pending[1m])) > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} request(s) are waiting for a free database connection"
+          description: >-
+            Every connection is busy, so unrelated requests become slow too. Usually a consequence of long
+            lock waits or slow queries, not of a pool that is too small.

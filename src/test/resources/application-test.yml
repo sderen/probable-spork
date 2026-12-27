@@ -1,0 +1,16 @@
+# H2 by default. Set TEST_DB_URL, TEST_DB_USERNAME and TEST_DB_PASSWORD to run the same tests on PostgreSQL.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:ticketing;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000}
+    username: ${TEST_DB_USERNAME:sa}
+    password: ${TEST_DB_PASSWORD:}
+app:
+  jwt:
+    secret: test-only-secret-that-is-long-enough-for-hs256
+  # Scheduled jobs stay out of the way. Tests call them directly.
+  reservation:
+    expiry-check-interval: 1h
+    inventory-metrics-interval: 1h
+  rate-limit:
+    auth-per-minute: 100000
+    api-per-minute: 100000

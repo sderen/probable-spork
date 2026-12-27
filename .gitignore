@@ -1,0 +1,34 @@
+# Build output
+target/
+*.class
+
+# Logs, crash reports and heap dumps
+*.log
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+application-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
